@@ -123,6 +123,8 @@ class call:
                 bingo += 1
         if bingo:
             os.unlink(DATABASE)
+            # 今回は廃止するので作られないようにディレクトリ掘っちゃう
+            os.makedirs(DATABASE, exist_ok=True)
 
         if message:
             postMessage(
@@ -153,8 +155,9 @@ class call:
             _card, _open = cards[ids]
 
             lines.append(f'{_id},{_name},{" ".join(_card)},{" ".join(_open)}')
-        with open(DATABASE, 'w') as fd:
-            fd.write('\n'.join(lines))
+        if os.path.isfile(DATABASE):
+            with open(DATABASE, 'w') as fd:
+                fd.write('\n'.join(lines))
 
     def entryBingo(self, user_id, username):
         data = self.loadCards()
