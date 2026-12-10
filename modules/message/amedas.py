@@ -3,6 +3,7 @@ import datetime as dt
 import math
 import os
 import re
+import sys
 import subprocess
 
 import requests
@@ -324,7 +325,7 @@ class call:
                                             loc = ' '.join(locs)
                                             break
 
-                print('<<<', loc, _loc)
+                print('<<<', loc, _loc, file=sys.stderr)
 
                 amedas = subprocess.check_output(['amedas', loc]).decode('utf8').strip()
                 if _loc in _keys:
