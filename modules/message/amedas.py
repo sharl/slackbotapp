@@ -25,7 +25,7 @@ NEAR_LIMIT = 10
 class Amedas:
     def __init__(self):
         if not maps:
-            print('>>> read amedastable')
+            print('>>> read amedastable', file=sys.stderr)
             with requests.get('https://www.jma.go.jp/bosai/amedas/const/amedastable.json', timeout=10) as r:
                 table = r.json()
                 for code in table:
@@ -149,7 +149,7 @@ class call:
                 with requests.get(urls[loc], timeout=10) as r:
                     soup = BeautifulSoup(r.content, 'html.parser')
 
-                    print(f'loc {loc} subloc {subloc}')
+                    print(f'loc {loc} subloc {subloc}', file=sys.stderr)
                     if subloc:
                         tables = soup.find_all(class_=list_class)
                         # なぜか雨雲と衛星は3つある……
@@ -194,7 +194,7 @@ class call:
                                 if og_image is None:
                                     return
                         else:
-                            print(loc, subloc)
+                            print(loc, subloc, file=sys.stderr)
                             areas = []
                             for k in urls:
                                 if loc in k:
@@ -235,7 +235,7 @@ class call:
                         ],
                         thread_ts=thread_ts,
                     )
-                    print(img_url)
+                    print(img_url, file=sys.stderr)
             elif loc.startswith('黄砂'):
                 kosa = {
                     '黄砂': 'https://www.data.jma.go.jp/env/kosa/fcst/list_js/s_jpjp_list.js',
