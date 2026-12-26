@@ -431,7 +431,7 @@ class call:
                     '曇': ':cloud:',
                     "霧": ':fog:',
                     '雨': ':umbrella_with_rain_drops:',
-                    'みぞれ': ':shaved_ice:',
+                    'みぞれ': ':sleet:',
                     '雪': ':snowman:',
                     '雷': ':zap:',
                 }
