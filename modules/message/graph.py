@@ -244,10 +244,10 @@ class call:
                                 if ymax >= h >= ymin:
                                     lw = (1 + (1 if h == HEAT else 0))
                                     plt.hlines(h, xmin, xmax, colors=COLORMAP[h], lw=lw)
-                            for h in [COLD + 10, COLD + 5, COLD, COLD - 5]:
+                            for h in [COLD + 10, COLD + 5, COLD, COLD - 5] + list(range(COLD - 20, -100, -10)):
                                 if ymax >= h >= ymin:
                                     lw = (1 + (1 if h == COLD else 0))
-                                    plt.hlines(h, xmin, xmax, colors=COLORMAP[h], lw=lw)
+                                    plt.hlines(h, xmin, xmax, colors=COLORMAP[h] if h in COLORMAP else 'black', lw=lw)
 
                         elif param == 'snow':
                             for h in list(range(100, ymax, 100)):
